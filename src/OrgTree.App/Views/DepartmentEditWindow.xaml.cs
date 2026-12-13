@@ -12,3 +12,5 @@ internal sealed partial class DepartmentEditWindow : Window
         viewModel.CloseRequested += (_, saved) => DialogResult = saved;
     }
 }
+
+

@@ -21,9 +21,12 @@ internal sealed partial class DepartmentsViewModel : ObservableObject
     public ObservableCollection<DepartmentRow> Departments { get; } = [];
 
     public void Load()
-    {
+    {   
+        // Sonst stünde alles doppelt drin, weil wir die DB Departments ja nochmal laden
         Departments.Clear();
 
+        // OrgtreeContext stellt die DB dar
+        // using, weil wenn die DB Verbindung dann automatisch aufgeräumt wird
         using var db = new OrgTreeContext();
 
         var departments = db.Departments.ToList();
@@ -51,13 +54,13 @@ internal sealed partial class DepartmentsViewModel : ObservableObject
     [RelayCommand]
     private void Create()
     {
-        OpenEditor(new DepartmentEditViewModel());
+        OpenEditor(new DepartmentEditViewModel()); // Keine Id übergeben
     }
 
     [RelayCommand]
     private void Edit(DepartmentRow row)
     {
-        OpenEditor(new DepartmentEditViewModel(row.Id));
+        OpenEditor(new DepartmentEditViewModel(row.Id)); // Id übergeben
     }
 
     [RelayCommand]
