@@ -26,6 +26,7 @@ internal sealed partial class DepartmentEditViewModel : EditViewModel
     [ObservableProperty]
     private SelectOption? _selectedParentDepartment;
 
+    // Konstruktor
     public DepartmentEditViewModel(int? departmentId = null)
         : base(departmentId)
     {
@@ -171,12 +172,14 @@ internal sealed partial class DepartmentEditViewModel : EditViewModel
     }
 
     private Department? FindOrCreateDepartment(OrgTreeContext db)
-    {
+    {   
+        // Abteilung heraussuchen, falls Id da ist
         if (Id != null)
         {
             return db.Departments.Find(Id);
         }
 
+        // Neu erstellen & speichern in der DB
         var department = new Department { Name = Name.Trim() };
         db.Departments.Add(department);
         db.SaveChanges();
