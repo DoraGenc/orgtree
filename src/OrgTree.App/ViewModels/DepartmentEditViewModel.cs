@@ -30,17 +30,17 @@ internal sealed partial class DepartmentEditViewModel : EditViewModel
     public DepartmentEditViewModel(int? departmentId = null)
         : base(departmentId)
     {
-        using var db = new OrgTreeContext();
+        using var db = new OrgTreeContext(); // Verbindung zur SQLite-DB vorbereiten
 
-        var departments = db.Departments.ToList();
+        var departments = db.Departments.ToList(); // Departments zur Liste konvertieren
 
         LoadOtherDepartmentNames(departments);
         LoadLeaderOptions(db);
         LoadParentDepartmentOptions(departments);
 
-        if (departmentId != null)
+        if (departmentId != null) // Wenn eine Id übergeben wurde
         {
-            LoadDepartment(departments, departmentId.Value);
+            LoadDepartment(departments, departmentId.Value); // Felder vorbefüllen mit den Daten des Departments
         }
     }
 

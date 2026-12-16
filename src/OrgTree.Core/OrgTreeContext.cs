@@ -6,17 +6,17 @@ public class OrgTreeContext : DbContext
 {
     public OrgTreeContext()
     {
-    }
+    } // Leerer Konstruktor
 
     public OrgTreeContext(DbContextOptions<OrgTreeContext> options)
         : base(options)
     {
-    }
+    } // Konstruktor, wo man Optionen übergeben kann (wird weitergegeben an DbContext)
 
     public static string DatabasePath { get; set; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "OrgTree",
-        "orgtree.db");
+        "OrgTree", // Ordnername
+        "orgtree.db"); // DB-File Name
 
     public DbSet<Employee> Employees => Set<Employee>();
 
@@ -71,7 +71,7 @@ public class OrgTreeContext : DbContext
         optionsBuilder.UseSqlite($"Data Source={DatabasePath}");
     }
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    protected override void OnModelCreating(ModelBuilder modelBuilder) // Definieren, wie die DB-Klassen verbunden sind
     {
         modelBuilder.Entity<Employee>()
             .HasOne<Department>()

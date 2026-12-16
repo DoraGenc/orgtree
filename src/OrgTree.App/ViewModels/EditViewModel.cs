@@ -11,6 +11,8 @@ internal abstract class EditViewModel : ObservableObject
         Id = id;
     }
 
+    public event EventHandler<bool>? CloseRequested;
+
     // GET für id
     public int? Id { get; }
     
